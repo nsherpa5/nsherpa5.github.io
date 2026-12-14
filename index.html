@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nima Sherpa | Health data &amp; statistics</title>
+<meta name="description" content="Nima Sherpa: MS student in Data Science and Statistics at Binghamton University with a background in biomedical engineering, working with clinical and health data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBFCFC;
+    --ink:#17202A;
+    --slate:#56636D;
+    --rule:#DCE3E6;
+    --scrub:#0F7B6C;
+    --scrub-wash:#E6F2EF;
+    --measure:40rem;
+  }
+  *{box-sizing:border-box}
+  html{font-size:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:1.0625rem;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--scrub);text-underline-offset:.18em;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  a:focus-visible{outline:2px solid var(--scrub);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--measure);margin:0 auto;padding:0 1.5rem}
+
+  /* hero */
+  header.hero{padding:4.5rem 0 2.5rem}
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,3.9rem);line-height:1.02;font-weight:800;
+    letter-spacing:-.025em;margin:0 0 1rem;
+  }
+  .hero .lede{font-size:1.25rem;line-height:1.45;color:var(--ink);margin:0 0 1.25rem;max-width:34rem}
+  .hero .lede span{color:var(--slate)}
+  .links{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:0;padding:0;list-style:none;font-weight:600}
+  .trace{display:block;width:100%;height:auto;margin:2.75rem 0 .4rem;overflow:visible}
+  .trace .signal{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+  .trace .fit{stroke:var(--scrub);stroke-width:2.2;stroke-linecap:round}
+  .trace .base{stroke:var(--rule);stroke-width:1}
+  .trace circle{fill:var(--scrub);opacity:.75}
+  .trace-caption{font-size:.875rem;color:var(--slate);margin:0;display:flex;justify-content:space-between}
+  @media (prefers-reduced-motion:no-preference){
+    .trace .signal{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s ease-out .2s forwards}
+    .trace circle{opacity:0;animation:appear .5s ease-out forwards}
+    .trace .fit{stroke-dasharray:400;stroke-dashoffset:400;animation:draw .9s ease-out 2.3s forwards}
+  }
+  @keyframes draw{to{stroke-dashoffset:0}}
+  @keyframes appear{to{opacity:.75}}
+
+  /* sections */
+  section{padding:2.75rem 0;border-top:1px solid var(--rule)}
+  h2{font-size:1.5rem;font-weight:700;letter-spacing:-.01em;margin:0 0 1.25rem}
+  p{margin:0 0 1rem}
+
+  .now{background:var(--scrub-wash);border-left:3px solid var(--scrub);padding:1rem 1.25rem;margin:0}
+  .now p{margin:0}
+
+  /* projects */
+  .project{padding:0 0 2.25rem}
+  .project:last-child{padding-bottom:0}
+  .project h3{font-size:1.25rem;line-height:1.3;font-weight:700;margin:0 0 .3rem}
+  .meta{font-size:.9375rem;color:var(--slate);margin:0 0 .85rem}
+  .project ul{margin:0 0 .85rem;padding-left:1.15rem}
+  .project li{margin:.3rem 0}
+  .finding{font-weight:600}
+  .tools{font-size:.9375rem;color:var(--slate);margin:0}
+  .tools strong{color:var(--ink);font-weight:600}
+  .status{display:inline-block;font-size:.8125rem;font-weight:600;color:var(--scrub);background:var(--scrub-wash);padding:.1rem .55rem;border-radius:3px;margin-left:.35rem;vertical-align:.15em}
+
+  /* education + skills */
+  dl{margin:0;display:grid;grid-template-columns:9.5rem 1fr;gap:.9rem 1.5rem}
+  dt{font-weight:600}
+  dd{margin:0;color:var(--ink)}
+  dd span{display:block;color:var(--slate);font-size:.9375rem}
+
+  footer{border-top:1px solid var(--rule);padding:2.5rem 0 4rem;color:var(--slate);font-size:.9375rem}
+  footer p{margin:0 0 .5rem}
+
+  @media (max-width:560px){
+    header.hero{padding-top:3rem}
+    .hero .lede{font-size:1.125rem}
+    dl{grid-template-columns:1fr;gap:.2rem}
+    dd{margin-bottom:.9rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>Nima Sherpa</h1>
+  <p class="lede">Biomedical engineer training in statistics. <span>I work with clinical and health data: ICU records, device signals, and population health statistics.</span></p>
+  <ul class="links">
+    <li><a href="mailto:nsherpa5@binghamton.edu">Email</a></li>
+    <li><a href="https://github.com/nsherpa5">GitHub</a></li>
+    <li><a href="resume.pdf">Resume (PDF)</a></li>
+  </ul>
+
+  <svg class="trace" viewBox="0 0 720 100" role="img" aria-label="A heartbeat-like signal on the left turns into data points with a fitted regression line on the right.">
+    <line class="base" x1="0" y1="62" x2="720" y2="62"/>
+    <path class="signal" d="M0 62 H40 l8 -6 l6 6 H78 l6 10 l9 -58 l9 66 l7 -18 H150 l10 -10 l12 10 H210 l6 10 l9 -58 l9 66 l7 -18 H286 l10 -10 l12 10 H340"/>
+    <g>
+<circle style="animation-delay:1.7s" cx="358.6" cy="78.1" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="370.7" cy="78.7" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="388.4" cy="66.4" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="402.3" cy="67.8" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="412.6" cy="62.1" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="427.1" cy="63.5" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="443.9" cy="61.8" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="456.3" cy="55.1" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="473.7" cy="64.5" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="485.9" cy="51.2" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="504.6" cy="64.7" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="513.2" cy="54.2" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="526.1" cy="52.8" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="545.6" cy="49.7" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="554.6" cy="35.7" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="570.2" cy="37.2" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="585.7" cy="42.2" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="597.0" cy="39.3" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="614.9" cy="30.3" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="628.2" cy="36.6" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="641.2" cy="28.2" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="657.3" cy="41.6" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="667.7" cy="20.7" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="686.8" cy="21.7" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="699.8" cy="19.1" r="2.6"/>
+<circle style="animation-delay:1.7s" cx="708.9" cy="41.5" r="2.6"/>
+    </g>
+    <line class="fit" x1="352" y1="74" x2="716" y2="21"/>
+  </svg>
+  <p class="trace-caption"><span>Biomedical engineering</span><span>Statistics</span></p>
+</header>
+
+<section aria-labelledby="about">
+  <h2 id="about">About</h2>
+  <p>I'm a first-year graduate student in the MS in Data Science and Statistics program at Binghamton University. Before that, I earned a BS in Biomedical Engineering at Binghamton, focusing on computational biosystems.</p>
+  <p>Engineering taught me what clinical and device data actually measure. Statistics is teaching me how to analyze it carefully, including what the data can't tell us. I'm most interested in health data analytics, clinical data, and biostatistics.</p>
+  <p class="now"><strong>Looking for:</strong> summer 2027 internships in health data analytics, clinical data, or biostatistics. Based in Binghamton, NY.</p>
+</section>
+
+<section aria-labelledby="work">
+  <h2 id="work">Projects</h2>
+
+  <article class="project">
+    <h3>Explaining the life expectancy gap across U.S. counties</h3>
+    <p class="meta">Regression modeling course project, fall 2026. Team project with Liam Preston.</p>
+    <p>Life expectancy in the richest 10% of U.S. counties is 8.7 years higher than in the poorest 10%. We asked how much of that gap goes along with health behaviors and access to care.</p>
+    <ul>
+      <li>Built and compared nested regression models across 2,881 counties in R</li>
+      <li>Checked model assumptions and corrected problems with Box-Cox transformations and weighted least squares</li>
+      <li>Handled correlated predictors with variance inflation factors and principal components regression</li>
+      <li>Compared stepwise and best-subsets selection (AIC/BIC) with ridge and LASSO regression</li>
+    </ul>
+    <p class="finding">Geographic region, income, and smoking rates were the strongest predictors of county life expectancy.</p>
+    <p>Because this is county-level observational data, these results describe associations, not causes.</p>
+    <p class="tools"><strong>Tools:</strong> R, regression, model selection, PCA</p>
+  </article>
+
+  <article class="project">
+    <h3>Session analytics for a muscle-stimulation therapy suit</h3>
+    <p class="meta">Senior design capstone with industry sponsor Neuro20, August 2025 to May 2026. Team lead.</p>
+    <p>Neuro20's PRO Suit uses electrical muscle stimulation during physical therapy and records every session as a raw stream of device events. Our team turned those logs into information therapists can use.</p>
+    <ul>
+      <li>Led the team that built a Python pipeline and an interactive dashboard from raw session logs</li>
+      <li>The dashboard shows when a session settled into a steady state, flags lost electrode contact, compares left and right muscle groups, and tracks trends across sessions</li>
+      <li>Presented a live demo and delivered a full handoff to the sponsor</li>
+    </ul>
+    <p class="tools"><strong>Tools:</strong> Python, pandas, Streamlit, Plotly. <a href="https://github.com/nsherpa5/neuro20-session-intelligence">Code on GitHub</a> (written as an engineering handoff)</p>
+  </article>
+
+  <article class="project">
+    <h3>Testing a sepsis screening rule on ICU data <span class="status">Rebuilding this winter</span></h3>
+    <p class="meta">Independent project using the MIMIC ICU database.</p>
+    <p>SIRS criteria were long used to screen ICU patients for sepsis. I tested how well they work on real ICU records.</p>
+    <ul>
+      <li>Wrote SQL to build a patient cohort and pull vital signs and lab results from the first 24 hours of each ICU stay</li>
+      <li>Coded the SIRS criteria as screening logic and compared the flags with recorded sepsis diagnoses</li>
+      <li>Found high sensitivity but very low specificity: the rule caught most sepsis cases but also flagged most patients without sepsis</li>
+    </ul>
+    <p>I'm rebuilding this project from scratch with a cleaner cohort and adding a comparison with qSOFA, the rule that replaced SIRS in newer sepsis guidelines. Code will be posted here. Patient data won't be, because MIMIC's data use agreement doesn't allow it.</p>
+    <p class="tools"><strong>Tools:</strong> SQL, MIMIC</p>
+  </article>
+
+  <article class="project">
+    <h3>Gene expression differences in breast tumor tissue</h3>
+    <p class="meta">Bioinformatics course project, fall 2025. Team member.</p>
+    <ul>
+      <li>Analyzed RNA sequencing counts from normal and tumor breast tissue samples with negative binomial models (DESeq2)</li>
+      <li>Checked sample separation with variance-stabilizing transformation and PCA before interpreting results</li>
+      <li>Linked significant genes to cell-cycle and signaling pathways through GO and KEGG enrichment</li>
+    </ul>
+    <p class="tools"><strong>Tools:</strong> DESeq2 (Galaxy), RNA-seq analysis</p>
+  </article>
+</section>
+
+<section aria-labelledby="edu">
+  <h2 id="edu">Education</h2>
+  <dl>
+    <dt>MS, 2028 (expected)</dt>
+    <dd>Data Science and Statistics, Binghamton University<span>Coursework: statistical modeling with regression, probability theory</span></dd>
+    <dt>BS, 2026</dt>
+    <dd>Biomedical Engineering, Binghamton University<span>Computational biosystems concentration. Dean's List, fall 2025 and spring 2026</span></dd>
+  </dl>
+</section>
+
+<section aria-labelledby="skills">
+  <h2 id="skills">Skills</h2>
+  <dl>
+    <dt>Programming</dt>
+    <dd>R, Python (pandas, scikit-learn), SQL, MATLAB</dd>
+    <dt>Methods</dt>
+    <dd>Linear and weighted regression, model selection, PCA, classification, hypothesis testing</dd>
+    <dt>Learning now</dt>
+    <dd>SAS (working toward the Base Programming certification), Git</dd>
+  </dl>
+</section>
+
+<footer>
+  <p>Email me at <a href="mailto:nsherpa5@binghamton.edu">nsherpa5@binghamton.edu</a>.</p>
+  <p>Last updated December 2026.</p>
+</footer>
+
+</div>
+</body>
+</html>
